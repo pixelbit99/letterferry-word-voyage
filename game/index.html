@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#154b50">
+  <meta name="description" content="One letter, two new meanings. A small, original paired-anagram game with five crossings, made to play offline.">
+  <title>LETTERFERRY · One letter, two new meanings</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23154b50'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='serif' font-size='46' fill='%23fff3d9'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="puzzles.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="voyage.js"></script>
+</head>
+<body>
+  <div class="paper">
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="Letterferry home" id="home-link"><span class="brand-mark" aria-hidden="true">L<span>≈</span></span><span>LETTERFERRY<small>THE LITTLE WORD CROSSING</small></span></a>
+      <div class="header-right"><span class="offline-dot"></span><span>All aboard. All offline.</span><button class="text-button" id="help-toggle" aria-expanded="true" aria-controls="field-guide">How to play <span aria-hidden="true">↗</span></button></div>
+    </header>
+    <main>
+      <div class="voyage-heading"><div><p class="eyebrow">A FIVE-CROSSING WORD VOYAGE</p><h1>One letter.<br><em>Two new meanings.</em></h1></div><div class="ticket"><span>YOUR FARE</span><strong id="score">000</strong><span>OF 500 POINTS</span></div></div>
+      <div class="workspace">
+        <section class="play-area" aria-label="Word crossing">
+          <nav class="route" aria-label="Voyage progress" id="route"></nav>
+          <div id="crossing-view">
+            <div class="crossing-top"><span class="location" id="location">POSTCARD BAY</span><span id="crossing-counter">CROSSING 01 / 05</span></div>
+            <div class="sea-stage" id="sea-stage">
+              <div class="shore departure"><span class="shore-label">DEPARTURE · TAKE ONE</span><div class="letter-row" id="departure-letters" aria-label="Choose the cargo letter"></div><div class="jetty" aria-hidden="true"></div></div>
+              <div class="ferry-track"><span class="sun" aria-hidden="true"></span><div class="ferry" id="ferry"><span class="cargo" id="cargo" aria-label="Cargo letter">?</span><svg viewBox="0 0 140 78" aria-hidden="true"><path d="M26 40V22h48v18M38 22V9h23v13" fill="#f7ead1" stroke="#163e42" stroke-width="3"/><path d="M11 43h118l-19 26H32Z" fill="#d96b43" stroke="#163e42" stroke-width="3"/><path d="M0 74q18-8 36 0t36 0t36 0t36 0" fill="none" stroke="#f9f0dd" stroke-width="3"/><path d="M37 32h9m12 0h9" stroke="#163e42" stroke-width="5"/><path d="M100 20v22" stroke="#163e42" stroke-width="3"/><path d="m101 20 24 7-24 7" fill="#e3b752"/></svg></div><span class="sailing-arrow" aria-hidden="true">ONE LETTER →</span></div>
+              <div class="shore arrival"><span class="shore-label">ARRIVAL · ADD IT HERE</span><div class="letter-row" id="arrival-letters" aria-label="Arrival word"></div><div class="jetty" aria-hidden="true"></div></div>
+              <div class="wave wave-one" aria-hidden="true"></div><div class="wave wave-two" aria-hidden="true"></div>
+            </div>
+            <form id="crossing-form" autocomplete="off" novalidate>
+              <div class="clue-grid"><label class="clue"><span class="eyebrow">REARRANGE WHAT IS LEFT</span><strong id="left-clue"></strong><span class="input-shell"><input id="left-answer" name="left" aria-describedby="left-clue left-length feedback" maxlength="12" spellcheck="false" autocapitalize="characters" aria-label="Left clue answer"><span id="left-length"></span><span class="correct-mark" aria-hidden="true">✓</span></span></label><label class="clue"><span class="eyebrow">REARRANGE WITH THE CARGO</span><strong id="right-clue"></strong><span class="input-shell"><input id="right-answer" name="right" aria-describedby="right-clue right-length feedback" maxlength="12" spellcheck="false" autocapitalize="characters" aria-label="Right clue answer"><span id="right-length"></span><span class="correct-mark" aria-hidden="true">✓</span></span></label></div>
+              <div class="feedback" id="feedback" role="status" aria-live="polite">Choose a letter to carry. Every letter must find a home.</div>
+              <div class="action-row"><button class="primary" id="sail-button" type="submit">Sail this crossing <span aria-hidden="true">→</span></button><button type="button" class="hint-button" id="hint-button">Ring for a hint <span>−20 pts</span></button><span class="crossing-value" id="crossing-value">100 pts aboard</span></div>
+            </form>
+            <div class="hint-note" id="hint-note" hidden role="status"></div>
+          </div>
+          <section id="arrival-view" class="arrival-view" aria-labelledby="arrival-title" hidden>
+            <p class="eyebrow">YOUR VOYAGE IS COMPLETE</p><div class="arrival-seal" aria-hidden="true">L<span>≈</span></div><h2 id="arrival-title">Every letter<br>found a home.</h2><p class="end-subtitle" id="end-subtitle"></p><div class="scoreline"><strong id="final-score">500</strong><span>/ 500<br>VOYAGE POINTS</span></div><div class="receipts" id="receipts"></div><p class="personal-best" id="personal-best"></p><button class="primary" id="again-button" type="button">Set sail on a new voyage <span aria-hidden="true">→</span></button>
+          </section>
+        </section>
+        <aside class="field-guide" id="field-guide" aria-label="How to play">
+          <div class="guide-heading"><span class="compass" aria-hidden="true">✳</span><span>THE FERRYMAN’S<br>FIELD GUIDE</span><span class="guide-edition">№ 01</span></div>
+          <h2>A tiny move.<br>A double aha.</h2>
+          <p>Borrow <b>one letter</b> from the left word. Sail it right. Rearrange <b>both</b> into the two clue answers.</p>
+          <div class="example"><span class="eyebrow">ONE LETTER MAKES TWO WORDS</span><div><span>COA<b>S</b>T</span><span class="example-arrow">S →</span><span>PIN</span></div><div class="example-result"><span>COAST − S → <b>COAT</b><br>PIN + S → <b>SPIN</b></span></div><p>Something you wear. A dizzy turn.<br>The clues are your compass.</p></div>
+          <ol class="instructions"><li><span>01</span><div><b>Pick your cargo</b><p>Click one letter on the left.</p></div></li><li><span>02</span><div><b>Make two new words</b><p>Use every letter once. Match both clues.</p></div></li><li><span>03</span><div><b>Send them sailing</b><p>Press Enter or the sail button.</p></div></li></ol>
+          <div class="guide-footer"><b>No clock. No lost lives.</b><p>Five crossings, 100 points each.<br>Hints cost 20. Trying is free.</p></div>
+        </aside>
+      </div>
+    </main>
+    <footer><span>25 ORIGINAL CROSSINGS · ZERO HURRY</span><button class="text-button" id="restart-button">Start this voyage over</button><span>WORDS TRAVEL WELL.</span></footer>
+  </div>
+  <dialog id="restart-dialog"><h2>Head back to port?</h2><p>This voyage will start over. Your best completed score stays safe.</p><form method="dialog"><button value="cancel" class="hint-button">Keep sailing</button><button value="restart" class="primary">Start over</button></form></dialog>
+  <noscript>LETTERFERRY needs JavaScript enabled. It uses only the files in this folder and makes no network requests.</noscript>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+output/
+artifacts/
+.env
+.env.*
+*.tar.gz
+*.zip
+*.log
+.makefun/*
+!.makefun/owner.json

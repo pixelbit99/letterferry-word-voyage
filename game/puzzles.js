@@ -1,0 +1,28 @@
+/* Original paired anagrams. Every crossing conserves its complete letter inventory. */
+window.FerryPuzzles = [
+  { id: 'first-note', from: 'STONE', to: 'CAR', letter: 'S', answers: ['NOTE', 'SCAR'], clues: ['A short written message', 'A mark left by a healed cut'], sea: 'Postcard Bay', tier: 1 },
+  { id: 'paper-route', from: 'PLANE', to: 'TAP', letter: 'E', answers: ['PLAN', 'TAPE'], clues: ['A course of action', 'A sticky strip on a parcel'], sea: 'Paper Harbour', tier: 1 },
+  { id: 'orchard-applause', from: 'PEARL', to: 'CAP', letter: 'L', answers: ['PEAR', 'CLAP'], clues: ['A sweet orchard fruit', 'One beat of applause'], sea: 'Orchard Inlet', tier: 1 },
+  { id: 'grain-trade', from: 'CROWN', to: 'HEAT', letter: 'W', answers: ['CORN', 'WHEAT'], clues: ['A yellow grain on a cob', 'Grain ground to make bread'], sea: 'Harvest Sound', tier: 2 },
+  { id: 'knights-post', from: 'CANDLE', to: 'TAR', letter: 'D', answers: ['LANCE', 'DART'], clues: ["A knight’s long spear", 'A little missile thrown at a board'], sea: 'Lantern Reach', tier: 3 },
+  { id: 'rain-ticket', from: 'TRAIN', to: 'ORE', letter: 'T', answers: ['RAIN', 'TORE'], clues: ['Water falling from clouds', 'Ripped, in the past'], sea: 'Rainwater Quay', tier: 1 },
+  { id: 'listen-milk', from: 'HEART', to: 'PIN', letter: 'T', answers: ['HEAR', 'PINT'], clues: ['Listen with your ears', 'A measure of milk'], sea: 'Milkglass Bay', tier: 1 },
+  { id: 'shore-cart', from: 'SHORE', to: 'CAT', letter: 'R', answers: ['SHOE', 'CART'], clues: ['Something worn on a foot', 'A small wheeled carrier'], sea: 'Shoemaker’s Cove', tier: 1 },
+  { id: 'young-horse', from: 'CLOTH', to: 'EAR', letter: 'H', answers: ['COLT', 'HEAR'], clues: ['A young male horse', 'Listen with your ears'], sea: 'Bridlewater', tier: 2 },
+  { id: 'harvest-weight', from: 'SPEAR', to: 'TON', letter: 'S', answers: ['REAP', 'TONS'], clues: ['Harvest a crop', 'Measures weighing 2,000 pounds each'], sea: 'Heavywater Dock', tier: 2 },
+  { id: 'hat-race', from: 'SCARE', to: 'HAT', letter: 'S', answers: ['RACE', 'HATS'], clues: ['A contest of speed', 'Things worn on heads'], sea: 'Milliner’s Mile', tier: 1 },
+  { id: 'drum-rush', from: 'BRUSH', to: 'EAT', letter: 'B', answers: ['RUSH', 'BEAT'], clues: ['Move in a great hurry', 'A steady pulse in music'], sea: 'Drummer’s Rest', tier: 2 },
+  { id: 'sunset-ache', from: 'SWEAT', to: 'PIN', letter: 'A', answers: ['WEST', 'PAIN'], clues: ['The direction of sunset', 'What an aching tooth causes'], sea: 'Sunset Passage', tier: 2 },
+  { id: 'draw-folder', from: 'FILED', to: 'WAR', letter: 'D', answers: ['FILE', 'DRAW'], clues: ['A document saved on a computer', 'Make a picture with a pencil'], sea: 'Pencil Point', tier: 2 },
+  { id: 'care-breath', from: 'CRANE', to: 'TAP', letter: 'N', answers: ['CARE', 'PANT'], clues: ['Look after someone', 'Breathe hard after running'], sea: 'Windcatcher Bay', tier: 2 },
+  { id: 'brave-dinner', from: 'DREAM', to: 'EAT', letter: 'M', answers: ['DARE', 'MEAT'], clues: ['A challenge to be brave', 'Food that vegetarians avoid'], sea: 'Dreamer’s Crossing', tier: 2 },
+  { id: 'pine-farm', from: 'FRAME', to: 'PIN', letter: 'E', answers: ['FARM', 'PINE'], clues: ['Land used to grow crops', 'An evergreen tree with needles'], sea: 'Pinehaven', tier: 1 },
+  { id: 'solemn-spoon', from: 'SHIRT', to: 'OAT', letter: 'H', answers: ['STIR', 'OATH'], clues: ['Mix a cup with a spoon', 'A solemn promise'], sea: 'Promise Strait', tier: 3 },
+  { id: 'insect-rope', from: 'SPORE', to: 'ANT', letter: 'S', answers: ['ROPE', 'ANTS'], clues: ['A length of strong cord', 'Tiny insects living in a colony'], sea: 'Ropemaker’s Reach', tier: 2 },
+  { id: 'angry-sailing', from: 'SNAIL', to: 'TAR', letter: 'N', answers: ['SAIL', 'RANT'], clues: ['Catch the wind on a boat', 'Speak angrily at length'], sea: 'Snailmail Sound', tier: 2 },
+  { id: 'storybook-lid', from: 'CLOVER', to: 'EAT', letter: 'L', answers: ['COVER', 'TALE'], clues: ['Put a lid over something', 'A story told aloud'], sea: 'Storybook Harbour', tier: 3 },
+  { id: 'narrow-star', from: 'LISTEN', to: 'RAT', letter: 'S', answers: ['INLET', 'STAR'], clues: ['A narrow arm of the sea', 'A bright point in the night sky'], sea: 'Starlight Inlet', tier: 3 },
+  { id: 'sort-fear', from: 'FROST', to: 'EAR', letter: 'F', answers: ['SORT', 'FEAR'], clues: ['Arrange things by kind', 'The feeling of being afraid'], sea: 'Frostglass Channel', tier: 3 },
+  { id: 'bicycle-summit', from: 'PRIDE', to: 'OAT', letter: 'P', answers: ['RIDE', 'ATOP'], clues: ['Travel on a bicycle', 'On the very top of something'], sea: 'Highwater Landing', tier: 3 },
+  { id: 'breakfast-bird', from: 'SWING', to: 'OAT', letter: 'S', answers: ['WING', 'OATS'], clues: ['What a bird flaps', 'Grain eaten for breakfast'], sea: 'Sparrow Quay', tier: 1 }
+];
