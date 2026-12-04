@@ -59,7 +59,7 @@ The browser test requires Playwright as a development tool, not a game dependenc
 node tests/browser.mjs
 ```
 
-It plays a complete voyage from the real page, tests wrong answers, hints, scoring, replay, cancel/restart, the mobile letter banks, and disabled storage. It records four direct, unedited browser screenshots. `FERRY_PLAYWRIGHT` can name an existing Playwright module and `FERRY_CHROME` an existing Chromium executable.
+It plays a complete voyage from the real page, tests wrong answers, hints, scoring, replay, cancel/restart, the mobile letter banks, and disabled storage. It records four direct, unedited browser screenshots. Install Playwright locally as a development tool to run this optional test; `FERRY_CHROME` can name an existing Chromium executable.
 
 For the bounty's Node 22.18+ packaging contract:
 

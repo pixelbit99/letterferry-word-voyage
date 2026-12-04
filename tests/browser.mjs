@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-const { chromium } = await import(process.env.FERRY_PLAYWRIGHT || 'playwright');
+import { chromium } from 'playwright';
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const captures = resolve(repo, 'screenshots'); mkdirSync(captures, { recursive: true });
 const browser = await chromium.launch({ headless: true, ...(process.env.FERRY_CHROME ? { executablePath: process.env.FERRY_CHROME } : {}), args: ['--no-sandbox'] });
