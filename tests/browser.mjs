@@ -67,6 +67,7 @@ try {
   await page.locator('#restart-button').click(); assert.ok(await page.locator('#restart-dialog').isVisible());
   await page.getByRole('button', { name: 'Keep sailing' }).click(); assert.equal(await page.locator('#score').textContent(), '040');
   await page.locator('#restart-button').click(); await page.getByRole('button', { name: 'Start over', exact: true }).click();
+  await page.waitForFunction(() => document.getElementById('score').textContent === '000');
   assert.equal(await page.locator('#score').textContent(), '000');
   await page.locator('#help-toggle').click(); assert.equal(await page.locator('#help-toggle').getAttribute('aria-expanded'), 'false');
   await page.locator('#help-toggle').click(); assert.ok(await page.locator('#field-guide').isVisible());
